@@ -1,0 +1,29 @@
+# Technical Overview
+Android Builder is designed to provide an alternative to conventional Android build systems such as Gradle.
+
+Instead of relying on Gradle or Maven as its build infrastructure, Android Builder directly utilizes Android SDK tools and provides its own dependency management mechanism.
+
+## Build Toolchain
+The project uses vanilla Android development tools, including:
+
+- Android SDK Platform Tools
+- Android API libraries (android.jar)
+- Other Android SDK Build Tools when required by the build pipeline
+## Dependency Management
+Android Builder introduces a custom dependency declaration format called BOM.xml.
+
+Rather than relying on Gradle dependency declarations or Maven POM files, developers specify the packages required by their projects in BOM.xml.
+
+A built-in parser processes this file and handles dependency management, aiming to reproduce essential Maven-like behavior without requiring Maven itself.
+
+## Build System
+Android Builder manages the build process independently of Gradle and Maven.
+
+It is responsible for coordinating dependency resolution, source compilation, resource processing, and application packaging using the underlying Android toolchain.
+
+## Design Goals
+- Eliminate unnecessary dependencies on heavyweight build systems.
+- Minimize memory consumption.
+- Maintain compatibility with standard Android development tools.
+- Provide a simple and predictable dependency management mechanism.
+- Support a wide range of Android project configurations.
