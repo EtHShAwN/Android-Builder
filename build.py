@@ -6,7 +6,7 @@ from cli.parser import ArgumentParser,ArgumentParseExit
 from cli.registry import ArgumentRegistry
 from utils import shell
 from utils.log import journal
-from conf import loader
+from conf import loader,resolver
 
 def main():
         
@@ -60,13 +60,11 @@ Use 'Build.py <command> --help' for command-specific help.
                         journal("error","At least specify one command")
                         return e.status
 
-                
         
         #Read configuration
         conf = loader.load()
-        journal("debug",conf)
 
-        #params = resolver.merge(conf,args)
+        params = resolver.merge(parsed_options,conf)
         #task = orchestrator.synthesis(params)
         #runner.run(task)
         journal("info","Android Builder launched")

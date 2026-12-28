@@ -24,8 +24,10 @@ def _parse_(f,name):
             continue
 
         key, value = stripped.split("=", 1)
+        key = key.strip()
+        value = value.strip()
         val.append({key:value})
-        journal("debug", f"{key},{value}")
+        journal("debug", f"[loader._parse_]:{key},{value}")
     res[name]=val
     return res
 

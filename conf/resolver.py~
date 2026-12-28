@@ -1,0 +1,8 @@
+# conf/resolver.py
+
+from utils.log import journal
+
+def merge(args,conf):
+    build_option = {}
+    journal("debug",f"{args},{conf}")
+    return build_option
